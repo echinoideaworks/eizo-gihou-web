@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>クレショフ効果 | 映像技法ノート</title>
+  <meta name="description" content="同じ無表情の顔でも、前後に何をつなぐかで観客が読み取る感情が変わる。クレショフ効果の仕組みと、映画・SNSショート動画での使い方。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="site-header grid">
+    <a class="site-title" href="../">映像技法ノート<span>Visual Techniques Index</span></a>
+    <p class="site-desc">映画からSNSショート動画まで、映像の技法を集めるノート。</p>
+    <nav class="site-nav"><a href="../">Index</a></nav>
+  </header>
+
+  <main>
+    <section class="hero grid">
+      <p class="hero-index"><span>No.</span>001</p>
+      <div class="hero-head">
+        <p class="kicker">編集 ／ Editing ／ Montage</p>
+        <h1 class="hero-title">クレショフ効果</h1>
+        <p class="hero-en">The Kuleshov Effect</p>
+      </div>
+      <p class="hero-lead">同じ「無表情の顔」でも、前後に何をつなぐかで観客が読み取る感情は変わる。意味はカット単体ではなく、カットとカットの<em>組み合わせ</em>から生まれる。</p>
+      <dl class="facts">
+        <div><dt>分類</dt><dd>編集・モンタージュ</dd></div>
+        <div><dt>起源</dt><dd>1910年代末〜20年代初頭／ソ連</dd></div>
+        <div><dt>媒体</dt><dd>映画・CM・SNSショート</dd></div>
+        <div><dt>要点</dt><dd>文脈が表情の意味を決める</dd></div>
+      </dl>
+    </section>
+
+    <section class="sec">
+      <header class="sec-label"><span class="sec-no">01</span><h2>概要</h2></header>
+      <div class="sec-body">
+      <p>1910年代末〜1920年代初頭に、ソ連の映画作家・理論家<strong>レフ・クレショフ</strong>が行ったとされる編集の実験に由来する名前です。俳優イワン・モジューヒンの<strong>表情のない顔のクローズアップ</strong>を、別々の映像とつないで観客に見せたところ、観客は同じ顔に異なる感情を読み取り、俳優の演技を称賛したと伝えられています。</p>
+
+      <table>
+        <thead><tr><th>前のカット</th><th>後のカット（同じ顔）</th><th>観客が読み取った感情</th></tr></thead>
+        <tbody>
+          <tr><td>スープの皿</td><td>無表情の顔</td><td>空腹</td></tr>
+          <tr><td>棺の中の少女</td><td>無表情の顔</td><td>悲しみ</td></tr>
+          <tr><td>ソファに横たわる女性</td><td>無表情の顔</td><td>欲望</td></tr>
+        </tbody>
+      </table>
+      <p class="note">※ 元のフィルムは現存しておらず、組み合わせの内容は弟子のプドフキンらの証言によって伝わっているものです。資料によって細部（使われた映像の種類など）が異なります。</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <header class="sec-label"><span class="sec-no">02</span><h2>仕組み</h2></header>
+      <div class="sec-body">
+      <p>人は映像を見るとき、カットとカットの間に<strong>因果関係や視線の関係</strong>を自動的に補います。「顔 → 物」あるいは「物 → 顔」と並ぶと、観客は「この人はこれを見ている」と解釈し、見ている対象から感情を推測して顔に投影します。</p>
+      <ul>
+        <li><strong>文脈が感情を決める：</strong>表情そのものより、何を見ているか（と観客が思うか）が強く効く。</li>
+        <li><strong>中立な表情ほど効きやすい：</strong>はっきりした表情は文脈に上書きされにくい。曖昧な顔は「空白」として観客が埋める。</li>
+        <li><strong>視線のつながりが前提：</strong>目線の方向や高さが合っていると「見ている」関係が成立し、効果が強まる（アイラインマッチ）。</li>
+      </ul>
+
+      <h3>体験してみる</h3>
+      <div class="demo" id="demo">
+        <div class="demo-stage">
+          <div class="demo-frame" id="demo-context"><span class="big">スープ</span><span>CUT 01</span></div>
+          <div class="demo-frame"><svg class="face" viewBox="0 0 120 120" aria-label="無表情の顔" role="img"><circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="42" cy="52" r="5" fill="currentColor"/><circle cx="78" cy="52" r="5" fill="currentColor"/><line x1="42" y1="82" x2="78" y2="82" stroke="currentColor" stroke-width="4" stroke-linecap="square"/></svg><span>CUT 02 — 毎回同じ顔</span></div>
+        </div>
+        <div class="demo-controls" role="group" aria-label="カット1を選ぶ">
+          <button type="button" data-icon="スープ" data-text="お腹が空いている？" aria-pressed="true">スープ</button>
+          <button type="button" data-icon="棺" data-text="悲しんでいる？">棺</button>
+          <button type="button" data-icon="赤ちゃん" data-text="微笑ましく見守っている？">赤ちゃん</button>
+          <button type="button" data-icon="札束" data-text="お金に目がくらんでいる？">札束</button>
+          <button type="button" data-icon="クモ" data-text="怯えている？">クモ</button>
+        </div>
+        <p class="demo-caption" id="demo-caption">お腹が空いている？</p>
+      </div>
+      <p class="note">右の顔は一度も変わっていません。左のカットを変えるだけで、顔の「意味」が変わって感じられるはずです。</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <header class="sec-label"><span class="sec-no">03</span><h2>映画での例</h2></header>
+      <div class="sec-body">
+      <h3>ヒッチコックの説明</h3>
+      <p>アルフレッド・ヒッチコックは1960年代のテレビインタビューで、自分自身の顔を使ってこの原理を説明しています。</p>
+      <div class="shots">
+        <span class="shot">目を細める男</span><span class="arrow">→</span><span class="shot">赤ちゃんを抱く母親</span><span class="arrow">→</span><span class="shot face">微笑む男</span><span class="arrow">＝</span><span>優しいおじさん</span>
+      </div>
+      <div class="shots">
+        <span class="shot">目を細める男</span><span class="arrow">→</span><span class="shot">ビキニの女性</span><span class="arrow">→</span><span class="shot face">微笑む男</span><span class="arrow">＝</span><span>いやらしいおじさん</span>
+      </div>
+      <p>男のカットは2つとも同じ。真ん中のカットを差し替えるだけで、人物像が正反対になります。</p>
+
+      <h3>『裏窓』（1954）</h3>
+      <p>主人公が窓の外を見る顔と、彼が見ている向かいのアパートの光景を交互につなぐ構成が、作品全体の基本になっています。観客は主人公の表情を、見ている光景を通して解釈し、主人公と同じ疑いや不安を共有していきます。</p>
+
+      <h3>リアクションショット全般</h3>
+      <p>会話シーンで話していない人物の顔を挟む、ホラーで「何かを見た顔」を先に見せてから対象を映す、といった日常的な編集は、ほとんどがこの原理の上に成り立っています。</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <header class="sec-label"><span class="sec-no">04</span><h2>SNSショート動画での使い方</h2></header>
+      <div class="sec-body">
+      <p>ショート動画は尺が短く、セリフや説明を入れる余裕がありません。<strong>2カットで感情や意味を伝えられる</strong>クレショフ効果はとても相性がいい技法です。</p>
+
+      <h3>リアクション系・ミーム系</h3>
+      <div class="shots">
+        <span class="shot">衝撃の映像・意外な結果</span><span class="arrow">→</span><span class="shot face">真顔／固まる顔</span>
+      </div>
+      <p>「真顔で見つめる」「無言で振り返る」系のミームは、典型的なクレショフ効果です。顔のカットは使い回しでも、前に置く映像次第で「呆れ」「絶望」「感心」などに読み替えられます。</p>
+
+      <h3>料理・商品・旅行</h3>
+      <div class="shots">
+        <span class="shot">シズル感のある料理・商品</span><span class="arrow">→</span><span class="shot face">食べる前の顔／小さくうなずく</span>
+      </div>
+      <p>大げさなリアクションをしなくても、対象のカットが良ければ顔の「期待」や「満足」は伝わります。演技に自信がなくても成立するのが利点です。</p>
+
+      <h3>POV・ストーリー系</h3>
+      <p>「POV：〇〇したとき」のような動画では、テキスト（キャプション）も文脈として働きます。同じ表情でも、上に乗せる一文で感情の意味が変わります。テロップは「前のカット」の代わりになると考えると組み立てやすいです。</p>
+
+      <h3>使うときのコツ</h3>
+      <ul>
+        <li><strong>顔のカットは短めに：</strong>長く映すと表情の細部が読まれ、観客が自分で感情を埋める余地が減る。ショートでは0.5〜1.5秒程度から試すとよい。</li>
+        <li><strong>目線の方向をそろえる：</strong>対象が画面右にあるなら、顔も右を見ているようにする。縦型動画では上下方向の視線も意識する。</li>
+        <li><strong>順番で意味が変わる：</strong>「対象 → 顔」は反応として、「顔 → 対象」は「何を見ている？」という引きとして働く。冒頭のフックに使うなら後者。</li>
+        <li><strong>音も文脈になる：</strong>BGMや効果音を変えるだけでも、同じ顔の印象は大きく変わる。</li>
+        <li><strong>表情は中立〜控えめに：</strong>はっきりした表情は文脈より強く、効果が出にくい。</li>
+      </ul>
+      </div>
+    </section>
+
+    <section class="sec">
+      <header class="sec-label"><span class="sec-no">05</span><h2>注意点・補足</h2></header>
+      <div class="sec-body">
+      <ul>
+        <li>クレショフの実験そのものは記録が残っておらず、後年の再現実験では効果が弱い・出ないという結果もあります（Prince &amp; Hensley, 1992）。一方で、条件を整えた実験では文脈が表情の解釈に影響することが確認されています（Mobbs et al., 2006／Barratt et al., 2016 など）。「どんな顔でも何でも思わせられる」万能の技法ではなく、<strong>曖昧さを文脈で方向づける</strong>技法と捉えるのが実用的です。</li>
+        <li>意図しない組み合わせで誤解を生むこともあります。切り抜き動画などで、本人が見ていないものとつなげて印象を操作するのは、倫理的にも問題になりえます。</li>
+      </ul>
+      </div>
+    </section>
+
+    <section class="sec">
+      <header class="sec-label"><span class="sec-no">06</span><h2>出典・参照</h2></header>
+      <div class="sec-body">
+      <ul class="refs">
+        <li>V. I. プドフキンによるクレショフの実験の記述（原フィルムは現存せず）</li>
+        <li>アルフレッド・ヒッチコック、テレビ番組『Telescope』（CBC、1964年）でのフレッチャー・マークルによるインタビュー</li>
+        <li>『裏窓』（Rear Window）監督：アルフレッド・ヒッチコック、1954年</li>
+        <li>Prince, S. &amp; Hensley, W. E. (1992). The Kuleshov Effect: Recreating the Classic Experiment. <i>Cinema Journal</i>, 31(2).</li>
+        <li>Mobbs, D. et al. (2006). The Kuleshov Effect: the influence of contextual framing on emotional attributions. <i>Social Cognitive and Affective Neuroscience</i>, 1(2).</li>
+        <li>Barratt, D. et al. (2016). Does the Kuleshov Effect Really Exist? Revisiting a Classic Film Experiment on Facial Expressions and Emotional Contexts. <i>Perception</i>, 45(8).</li>
+      </ul>
+      <p class="note">このページの図やデモはすべて自作です。作品の画像は掲載していません。</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <header class="sec-label"><span class="sec-no">07</span><h2>関連する技法</h2></header>
+      <div class="sec-body">
+      <ul>
+        <li>モンタージュ理論（エイゼンシュテインなど）</li>
+        <li>アイラインマッチ／視線つなぎ</li>
+        <li>リアクションショット</li>
+        <li>POVショット</li>
+      </ul>
+      <p class="note">関連技法のページは今後追加予定です。</p>
+      </div>
+    </section>
+
+    <nav class="pager grid"><a href="../">← 技法一覧へ戻る</a></nav>
+  </main>
+
+  <footer class="site-footer grid">
+    <p>映像技法ノート</p>
+    <p class="site-footer-en">Visual Techniques Index</p>
+  </footer>
+
+  <script>
+    (function () {
+      var demo = document.getElementById("demo");
+      var ctx = document.getElementById("demo-context");
+      var cap = document.getElementById("demo-caption");
+      demo.querySelector(".demo-controls").addEventListener("click", function (e) {
+        var b = e.target.closest("button");
+        if (!b) return;
+        ctx.querySelector(".big").textContent = b.getAttribute("data-icon");
+        cap.textContent = b.getAttribute("data-text");
+        Array.prototype.forEach.call(b.parentNode.children, function (x) {
+          x.setAttribute("aria-pressed", String(x === b));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

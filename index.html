@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>映像技法ノート — Visual Techniques Index</title>
+  <meta name="description" content="映画からSNSショート動画まで、映像の技法を集めるノート。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header grid">
+    <a class="site-title" href="./">映像技法ノート<span>Visual Techniques Index</span></a>
+    <p class="site-desc">映画からSNSショート動画まで、映像の技法を集めるノート。</p>
+    <nav class="site-nav"><a href="./">Index</a></nav>
+  </header>
+
+  <main>
+    <section class="cover grid">
+      <h1 class="cover-title">映像<br>技法<br>ノート</h1>
+      <div class="cover-side">
+        <p class="cover-count"><span id="count">00</span><small>Techniques</small></p>
+        <p class="cover-text">映画の古典的な編集理論から、縦型ショート動画の小さな工夫まで。映像を「どう見せるか」の技法を、仕組み・実例・使い方の順に整理していきます。</p>
+      </div>
+    </section>
+
+    <section class="index grid">
+      <header class="index-head">
+        <h2>Index</h2>
+        <div class="filters" id="filters" role="group" aria-label="カテゴリで絞り込み"></div>
+      </header>
+      <ol class="entries" id="entries"></ol>
+    </section>
+  </main>
+
+  <footer class="site-footer grid">
+    <p>映像技法ノート</p>
+    <p class="site-footer-en">Visual Techniques Index</p>
+  </footer>
+
+  <script src="assets/techniques.js"></script>
+  <script>
+    (function () {
+      var list = (window.TECHNIQUES || []).slice().sort(function (a, b) { return a.no - b.no; });
+      var entries = document.getElementById("entries");
+      var filters = document.getElementById("filters");
+      var current = "すべて";
+
+      function pad(n) { return (n < 10 ? "00" : n < 100 ? "0" : "") + n; }
+      function esc(s) {
+        return String(s).replace(/[&<>"]/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+        });
+      }
+
+      document.getElementById("count").textContent = list.length < 10 ? "0" + list.length : list.length;
+
+      var cats = ["すべて"];
+      list.forEach(function (t) { if (cats.indexOf(t.category) < 0) cats.push(t.category); });
+
+      function render() {
+        entries.innerHTML = list
+          .filter(function (t) { return current === "すべて" || t.category === current; })
+          .map(function (t) {
+            return '<li class="entry"><a href="techniques/' + esc(t.slug) + '.html">' +
+              '<span class="entry-no">' + pad(t.no) + "</span>" +
+              '<span class="entry-title"><strong>' + esc(t.title) + "</strong><em>" + esc(t.en || "") + "</em></span>" +
+              '<span class="entry-summary">' + esc(t.summary) + "</span>" +
+              '<span class="entry-meta"><b>' + esc(t.category) + "</b>" + esc((t.media || []).join(" ・ ")) + "</span>" +
+              "</a></li>";
+          }).join("");
+      }
+
+      filters.innerHTML = cats.map(function (c) {
+        return '<button type="button" data-cat="' + esc(c) + '" aria-pressed="' + (c === current) + '">' + esc(c) + "</button>";
+      }).join("");
+      filters.addEventListener("click", function (e) {
+        var b = e.target.closest("button");
+        if (!b) return;
+        current = b.getAttribute("data-cat");
+        Array.prototype.forEach.call(filters.children, function (x) {
+          x.setAttribute("aria-pressed", String(x === b));
+        });
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
